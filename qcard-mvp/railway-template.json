@@ -1,0 +1,66 @@
+{
+  "name": "QCard MVP - Corporate Cards for Qatar",
+  "description": "Complete corporate expense management platform for Qatar market - competing with Alaan",
+  "icon": "💳",
+  "repository": "https://github.com/yourusername/qcard-mvp",
+  "services": [
+    {
+      "name": "qcard-backend",
+      "source": {
+        "type": "github",
+        "repo": "yourusername/qcard-mvp",
+        "rootDirectory": "backend"
+      },
+      "envVars": {
+        "DATABASE_URL": {
+          "description": "PostgreSQL connection string",
+          "value": "${{POSTGRES.DATABASE_URL}}"
+        },
+        "JWT_SECRET": {
+          "description": "Secret key for JWT tokens",
+          "value": "qcard-production-jwt-secret-${{RAILWAY_RANDOM_STRING}}"
+        },
+        "NODE_ENV": {
+          "description": "Node environment",
+          "value": "production"
+        },
+        "FRONTEND_URL": {
+          "description": "Frontend URL for CORS",
+          "value": "https://${{FRONTEND_DOMAIN}}"
+        }
+      }
+    },
+    {
+      "name": "qcard-frontend",
+      "source": {
+        "type": "github",
+        "repo": "yourusername/qcard-mvp",
+        "rootDirectory": "frontend"
+      },
+      "envVars": {
+        "NEXT_PUBLIC_BACKEND_URL": {
+          "description": "Backend API URL",
+          "value": "https://${{BACKEND_DOMAIN}}"
+        }
+      }
+    },
+    {
+      "name": "postgres",
+      "source": {
+        "type": "docker",
+        "image": "postgres:15"
+      },
+      "envVars": {
+        "POSTGRES_DB": {
+          "value": "qcard"
+        },
+        "POSTGRES_USER": {
+          "value": "postgres"
+        },
+        "POSTGRES_PASSWORD": {
+          "value": "${{RAILWAY_RANDOM_STRING}}"
+        }
+      }
+    }
+  ]
+}
